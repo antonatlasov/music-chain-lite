@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  telegram_bot:
+    build: .
+    command: python bot.py
+    volumes:
+      - ./user_data_lite:/app/user_data_lite
+    restart: unless-stopped
+    container_name: music_bot
+
+  n8n_api:
+    build: .
+    command: uvicorn n8n_api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./user_data_lite:/app/user_data_lite
+    restart: unless-stopped
+    container_name: music_api
